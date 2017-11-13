@@ -2,30 +2,11 @@
 
 ## List of patterns
 
-- [Implicit Context](patterns/implicit-context.md)
-- [Type Classes](patterns/type-classes.md)
-- [Implicit Conversions](patterns/implicit-conversions.md)
-- [Refine Return Types](patterns/refine-return-types.md)
-- [Implicit Class Extensions](patterns/implicit-class-extensions.md)
-- [Aux Pattern](patterns/aux-pattern.md)
+- [Implicit Context](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Implicit-Context)
+- [Type Classes](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Type-Classes)
+- [Implicit Conversions](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Implicit-Conversions)
+- [Refine Return Types](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Refine-Return-Types)
+- [Implicit Class Extensions](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Implicit-Class-Extension)
+- [Aux Pattern](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Aux-Pattern)
 
-Some extra information on the differences between patterns [here]() 
-## Comparison: Type classes vs Implicit Contexts
-
-These are some differences that may help when trying to figure out patterns.
-
-- Implicit Contexts are used to pass DATA around. They allow several instances of the same (a single) type. Thus:
-
-	- Usually mutable
-	- Usually not many functions
-	- Usually different values injected each time
-	- Full of data
-	- They do not have type parameters.
-
-- Type classes are used to provide FUNCTIONALITY (via a static common interface, or trait). They are composed of a type parameter, a trait and single instances of different types that fulfill that type parameter. Thus:
-
-	- Don't really have any data.
-	- They usually have pure functions (and usually only one).
-	- They are tied to type parameters in their usage.
-	- They are tied to a trait.
-
+Some extra information on the differences between patterns [here](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Differences)
