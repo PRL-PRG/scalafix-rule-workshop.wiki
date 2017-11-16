@@ -42,9 +42,9 @@ val bigEmployee: Future[EmployeeWithRole] =
 
 ## Repos to look at:
 
-[gitbucket/gitbucket](https://github.com/gitbucket/gitbucket)
-[playframework/playframework](https://github.com/playframework/playframework)
-[ornicar/lila](https://github.com/ornicar/lila)
-[ensime/ensime-server](https://github.com/ensime/ensime-server/)
-[ThoughtWorksInc/Binding.scala](https://github.com/ThoughtWorksInc/Binding.scala/)
-[tumblr/colossus](https://github.com/tumblr/colossus)
+- [gitbucket/gitbucket](https://github.com/gitbucket/gitbucket)
+- [playframework/playframework](https://github.com/playframework/playframework)
+- [ornicar/lila](https://github.com/ornicar/lila)
+- [ensime/ensime-server](https://github.com/ensime/ensime-server/)
+- [ThoughtWorksInc/Binding.scala](https://github.com/ThoughtWorksInc/Binding.scala/)
+- [tumblr/colossus](https://github.com/tumblr/colossus)
