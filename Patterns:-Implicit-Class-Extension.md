@@ -5,7 +5,8 @@ The simplest use of implicit classes, to extend the functionality of an existing
 
 ```scala
 object ImplicitClasses {
-	implicit class Hello(s: String) { def hello = s"Hello, $s" }
+    // Here, "Hello" extends String to add an extra function named "hello"
+    implicit class Hello(s: String) { def hello = s"Hello, $s" }
     def test = {
     	// Here, it assumes that "World" is of class Hello.
     	println( "World".hello )
