@@ -20,4 +20,59 @@ Similar to the Implicit Conversion, the application of a class extension is repr
   - The call will be to the constructor of the extender class. This means that the return type name will coincide with that of the function name.
   - The original value is _not present_ in the `ResolvedNames`, and is instead passed as a parameter to the function call. This means that we can no longer match by exact position. Instead, we will need to find two `ResolvedName`s `i, j` such that, for synthetic call `c`, `(i.pos.end+1 == c.pos.start)` and `(j.pos.start - 1 == c.pos.end)`, **without whitespace**.
 
+## [Type classes](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Type-Classes)
+### Interface declaration
+The interface of a type class is usually a `trait`, with one or more type parameters. Not much more to it, no implicits anywhere.
+
+### Default implementations
+The default implementations are usually implemented as `implicit object`s inside a companion object for the trait. They usually have well-defined type parameters, and a `def` with a parameter of the type they define the class for.
+
+   ```scala
+   object Jsonable{
+     implicit object StringJsonable extends Jsonable[String]{
+       def serialize(t: String) = Json.Str(t)
+     }
+     //...
+   }
+   ```
+To match this, we might need a number of data points:
+  - The names usually follow a pattern (`StringJsonable`, `IntJsonable`... extend `Jsonable`).
+  - The most likely scenario is that the implicit objects are 1 level deep in the inheritance tree. In other words, they inherit from a trait directly, and that trait does not explicitly inherit from anything.
+  - The most likely scenario is that they pass one type parameter to the type of their parent.
+  - Slightly less universal, but more often than not this parameter will be a primitive/Scala built-in.
+
+Another way to define an implementor is to have an object with `implicit val/var`s that implement the correct type parameters, and define a `def` with generic type parameters that calls the appropriate `val/var`.
+
+ ```scala
+  // From: https://blog.scalac.io/2017/04/19/typeclasses-in-scala.html
+  object Show {
+    def show[A](a: A)(implicit sh: Show[A]) = sh.show(a)
+    implicit val intCanShow: Show[Int] =
+      new Show[Int] {
+        def show(int: Int): String = s"int $int"
+      }
+    }
+ ```
+
+### User defined implementations
+The beauty of type classes is that users can define their own implementations without modifying the current ones. Therefore, it is possible that we might find such `implicit object`s in user code with no context. If we find one that fits the pattern (it has a type parameter but refines it to a concrete type), we can assume it's part of a type class.
+
+### Consumer function declaration
+
+To identify functions that consume type classes, we need to either:
+  - Find the construct `implicitly[traitSignature].function` in the function body. I haven't looked yet, but I'm sure semanticdb has some construct for this.
+  - Check that the function has a type parameter and it takes an implicit parameter that also has a that type parameter. For this we need superficial type information, or to manually parse the types of what we already have.
+   ```def convertToJson[T](x: T)(implicit converter: Jsonable[T]): Json = converter.serialize(x)```
+
+### Call site
+
+I haven't looked at an example's semanticdb yet, so I can't say for sure what the compiler inserts.
+
+## [Implicit Context](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Implicit-Context)
+### Implicit Declaration
+
+
+### Consumer Definition
+
+### Call Site
 
