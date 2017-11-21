@@ -1,5 +1,11 @@
 Here are some of the heuristics and intuitions we can use in order to identify the patterns automatically. Each pattern has at least two parts (e.g. the Implicit Context pattern has at least the context definition, the consumer function definition, and the call site). For each pattern, there is a subtitle indicating ways to identify each part.
 
+## Summary
+
+Both Implicit Conversion and Implicit Class Extension are fairly distinct uses of implicits, perhaps because they are described in the official documentation and have language constructs specifically designed to support them (e.g. `implicit class`).
+
+For Type Classes and Implicit Context are a bit harder to distinguish, because of some overlap in the implementation. Specifically, both patterns can use `implicit object`s to implement some functionality which will then be pasted into the call site, so it is not enough to determine the kind of the parameter being pass at call time to determine whether an implicit parameter is a Type Class instance or Context.
+
 ## [Implicit Conversion](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Implicit-Conversions)
 ### Declaration
 For this case, I think it is easier to try to identify the application first. From that, we can see what the target (T) and source (S) types are, and look for a val/var/def/object.apply definition that provides a signature similar to S => T. [By definition](https://docs.scala-lang.org/tour/implicit-conversions.html), that will be an implicit conversion.
@@ -22,7 +28,7 @@ Similar to the Implicit Conversion, the application of a class extension is repr
 
 ## [Type classes](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Type-Classes)
 ### Interface declaration
-The interface of a type class is usually a `trait`, with one or more type parameters. Not much more to it, no implicits anywhere.
+The interface of a type class is usually a `trait` (could be an `abstract class`, but I have never seen it), with one or more type parameters. Not much more to it, no implicits anywhere.
 
 ### Default implementations
 The default implementations are usually implemented as `implicit object`s inside a companion object for the trait. They usually have well-defined type parameters, and a `def` with a parameter of the type they define the class for.
@@ -70,9 +76,13 @@ I haven't looked at an example's semanticdb yet, so I can't say for sure what th
 
 ## [Implicit Context](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Implicit-Context)
 ### Implicit Declaration
-
+This one is tricky, because in isolation almost any `implicit` `val`, `var`, `def` or `object` can potentially be a parameter. Outside of having a list of the most used parameter names or introspection on the defined object, it's hard to decide.
 
 ### Consumer Definition
+Usually, a consumer for the context takes one or more implicit parameters, and the context normally is of a concrete type (no type parameters). This should be easy to check without much more work, with very basic type information.
 
 ### Call Site
+This is even more general, as virtually any function call that is passed an implicit parameter (represented in semanticdb as a synthetic with a position equal to that of the end of a function).
+
+However, we can get the name and kind of the parameter from here, which can give us a clue about how much functionality there is in the parameter.
 
