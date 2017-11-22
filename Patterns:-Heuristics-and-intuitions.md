@@ -2,7 +2,7 @@ Here are some of the heuristics and intuitions we can use in order to identify t
 
 ## Summary
 
-Both Implicit Conversion and Implicit Class Extension are fairly distinct uses of implicits, perhaps because they are described in the official documentation and have language constructs specifically designed to support them (e.g. `implicit class`). Also, I am assuming that any synthetic wrapper function (described later) is either a class extension or an implicit conversion.
+Both Implicit Conversion and Implicit Class Extension are fairly distinct uses of implicits, perhaps because they are described in the official documentation and have language constructs specifically designed to support them (e.g. `implicit class`). Also, I am assuming that any synthetic wrapper function (described later) is either a class extension or an implicit conversion. If that assumption holds true, there is a fairly easy way to tell the difference between the two [shown here](https://github.com/PRL-PRG/scalafix-rule-workshop/blob/blorente/heuristics-tests/src/test/scala/heuristics/ClassificationTest.scala).
 
 For Type Classes and Implicit Context are a bit harder to distinguish, because of some overlap in the implementation. Specifically, both patterns can use `implicit object`s to implement some functionality which will then be pasted into the call site, so it is not enough to determine the kind of the parameter being pass at call time to determine whether an implicit parameter is a Type Class instance or Context.
 
