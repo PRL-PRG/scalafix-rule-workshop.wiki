@@ -15,7 +15,7 @@ One intuition I have from the projects reviewed is that the definition is **usua
 ### Application
 To identify an application, we have to look for a **synthetic** of the form `fqn.of.the.conversionFunction(*)` (note the star as the argument list). This indicates that the compiler has inserted a wrapper call around whatever value we need to implicitly convert. 
 
-It may be the case that several `ResolvedName`s have positions that fall into the range of the synthetic's position. This may be the case if, for example, what we are converting is a variable instead of a literal ([example]())
+It may be the case that several `ResolvedName`s have positions that fall into the range of the synthetic's position. This may be the case if, for example, what we are converting is a variable instead of a literal ([example](https://github.com/PRL-PRG/scalafix-rule-workshop/blob/0eb18426a648f7646c027fa9b7f39a5435a62a50/src/test/scala/heuristics/ImplicitClassExtensionTest.scala#L68))
 
 ## [Implicit Class Extension](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Implicit-Class-Extension)
 
