@@ -2,7 +2,7 @@ Here are some of the heuristics and intuitions we can use in order to identify t
 
 ## Summary
 
-Both Implicit Conversion and Implicit Class Extension are fairly distinct uses of implicits, perhaps because they are described in the official documentation and have language constructs specifically designed to support them (e.g. `implicit class`).
+Both Implicit Conversion and Implicit Class Extension are fairly distinct uses of implicits, perhaps because they are described in the official documentation and have language constructs specifically designed to support them (e.g. `implicit class`). Also, I am assuming that any synthetic wrapper function (described later) is either a class extension or an implicit conversion.
 
 For Type Classes and Implicit Context are a bit harder to distinguish, because of some overlap in the implementation. Specifically, both patterns can use `implicit object`s to implement some functionality which will then be pasted into the call site, so it is not enough to determine the kind of the parameter being pass at call time to determine whether an implicit parameter is a Type Class instance or Context.
 
@@ -13,7 +13,7 @@ For this case, I think it is easier to try to identify the application first. Fr
 ### Application
 To identify an application, we have to look for a **synthetic** of the form `fqn.of.the.conversionFunction(*)` (note the star as the argument list). This indicates that the compiler has inserted a wrapper call around whatever value we need to implicitly convert. 
 
-The position in source of this call will coincide exactly with that of the `ResolvedName` (from `ctx.names`) that needs to be converted.
+It may be the case that several `ResolvedName`s have positions that fall into the range of the synthetic's position. This may be the case if, for example, what we are converting is a variable instead of a literal ([example]())
 
 ## [Implicit Class Extension](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Implicit-Class-Extension)
 
@@ -21,10 +21,7 @@ The position in source of this call will coincide exactly with that of the `Reso
 A class extension declaration is easy to identify. [The official documentation states](https://docs.scala-lang.org/overviews/core/implicit-classes.html) that implicit classes were created for this purpose, and a class can only be extended via an `implicit class`. Therefore, if we find an implicit with the kind `implicit class` (or `implicit case class`), it is safe to assume that the intention is to use this pattern.
 
 ### Application
-Similar to the Implicit Conversion, the application of a class extension is represented as a function call with a star as the argument list. However, there are key differences:
-
-  - The call will be to the constructor of the extender class. This means that the return type name will coincide with that of the function name.
-  - The original value is _not present_ in the `ResolvedNames`, and is instead passed as a parameter to the function call. This means that we can no longer match by exact position. Instead, we will need to find two `ResolvedName`s `i, j` such that, for synthetic call `c`, `(i.pos.end+1 == c.pos.start)` and `(j.pos.start - 1 == c.pos.end)`, **without whitespace**.
+Similar to the Implicit Conversion, the application of a class extension is represented as a function call with a star as the argument list. However, the key difference is that the call will be to the constructor of the extender class. This means that the return type name will coincide with that of the function name.
 
 ## [Type classes](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Type-Classes)
 ### Interface declaration
