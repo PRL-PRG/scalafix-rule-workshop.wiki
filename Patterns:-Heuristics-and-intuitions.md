@@ -1,4 +1,4 @@
-Here are some of the heuristics and intuitions we can use in order to identify the patterns automatically. Each pattern has at least two parts (e.g. the Implicit Context pattern has at least the context definition, the consumer function definition, and the call site). For each pattern, there is a subtitle indicating ways to identify each part.
+Here are some of the heuristics and intuitions we can use in order to identify the patterns automatically. Each pattern has at least two parts (e.g. the Implicit Context pattern has at least the context definition, the consumer function definition, and the call site). In any given codebase, any subset of the parts for a pattern can be present (e.g. a library might have some parts of the Typeclass Pattern, whereas a consumer of the library might have different parts). For each pattern, there is a subtitle indicating ways to identify each part.
 
 ## Summary
 
