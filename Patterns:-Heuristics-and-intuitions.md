@@ -10,6 +10,8 @@ For Type Classes and Implicit Context are a bit harder to distinguish, because o
 ### Declaration
 For this case, I think it is easier to try to identify the application first. From that, we can see what the target (T) and source (S) types are, and look for a val/var/def/object.apply definition that provides a signature similar to S => T. [By definition](https://docs.scala-lang.org/tour/implicit-conversions.html), that will be an implicit conversion.
 
+One intuition I have from the projects reviewed is that the definition is **usually** an `implicit def`, and it **usually** has one parameter, **usually** with concrete types in both the parameter and the return value. 
+
 ### Application
 To identify an application, we have to look for a **synthetic** of the form `fqn.of.the.conversionFunction(*)` (note the star as the argument list). This indicates that the compiler has inserted a wrapper call around whatever value we need to implicitly convert. 
 
