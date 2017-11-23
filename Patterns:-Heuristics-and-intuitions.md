@@ -10,7 +10,7 @@ For Type Classes and Implicit Context are a bit harder to distinguish, because o
 ### Declaration
 For this case, I think it is easier to try to identify the application first. From that, we can see what the target (T) and source (S) types are, and look for a val/var/def/object.apply definition that provides a signature similar to S => T. [By definition](https://docs.scala-lang.org/tour/implicit-conversions.html), that will be an implicit conversion.
 
-One intuition I have from the projects reviewed is that the definition is **usually** an `implicit def`, and it **usually** has one parameter, **usually** with concrete types in both the parameter and the return value. 
+One intuition I have from the projects reviewed is that the definition is **usually** an `implicit def`, and it **usually** has one parameter, **usually** with concrete types in both the parameter and the return value.
 
 ### Application
 To identify an application, we have to look for a **synthetic** of the form `fqn.of.the.conversionFunction(*)` (note the star as the argument list). This indicates that the compiler has inserted a wrapper call around whatever value we need to implicitly convert. 
@@ -21,6 +21,8 @@ It may be the case that several `ResolvedName`s have positions that fall into th
 
 ### Declaration
 A class extension declaration is easy to identify. [The official documentation states](https://docs.scala-lang.org/overviews/core/implicit-classes.html) that implicit classes were created for this purpose, and a class can only be extended via an `implicit class`. Therefore, if we find an implicit with the kind `implicit class` (or `implicit case class`), it is safe to assume that the intention is to use this pattern.
+
+There are some cases that blur the line between implicit conversion and class extension, such as [this one]()
 
 ### Application
 Similar to the Implicit Conversion, the application of a class extension is represented as a function call with a star as the argument list. However, the key difference is that the call will be to the constructor of the extender class. This means that the return type name will coincide with that of the function name.
