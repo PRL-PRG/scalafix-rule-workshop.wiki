@@ -19,7 +19,7 @@ Hello, World
 
 ### Examples
 
-#### Taken from `airbnb/aerosolve`**
+#### Taken from `airbnb/aerosolve`
 
 In file `com/airbnb/aerosolve/training/pipeline/PipelineTestingUtil.scala`
 
@@ -35,7 +35,7 @@ Rather unexciting use of implicit classes to extend the functionality of the tup
   }
 ```
 
-#### Taken from `scala/scala`**
+#### Taken from `scala/scala`
 In file [`src/library/scala/collection/immutable/Stream.scala`](https://github.com/scala/scala/blob/29f3eace1e1ed388ae6553c6b7aceb279e585848/src/library/scala/collection/immutable/Stream.scala#L585)
 
 I'm somewhat confused about this one. On the one hand, the purpose is clearly to extend the functionality of the class with another class, which would fall under this pattern. On the other hand, it is implemented with an implicit conversion, not an implicit class:
