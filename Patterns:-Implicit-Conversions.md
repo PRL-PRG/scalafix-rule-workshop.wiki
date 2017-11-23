@@ -25,7 +25,7 @@ implicit def valueToPlanetVal(x: Value): LossFunction = x.asInstanceOf[LossFunct
 
 **Taken from ` rickynils/scalacheck`**
 
-In file `[src/main/scala/org/scalacheck/Prop.scala](https://github.com/rickynils/scalacheck/blob/bc672d9b35aa85a430cd4a8e31991dd3064b73ee/src/main/scala/org/scalacheck/Prop.scala#L358)`
+In file [`src/main/scala/org/scalacheck/Prop.scala`](https://github.com/rickynils/scalacheck/blob/bc672d9b35aa85a430cd4a8e31991dd3064b73ee/src/main/scala/org/scalacheck/Prop.scala#L358)
 
 The definition of an implicit conversion to turn a boolean into a Prop:
 ```scala
