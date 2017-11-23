@@ -6,25 +6,20 @@ Both Implicit Conversion and Implicit Class Extension are fairly distinct uses o
 
 For Type Classes and Implicit Context are a bit harder to distinguish, because of some overlap in the implementation. Specifically, both patterns can use `implicit object`s to implement some functionality which will then be pasted into the call site, so it is not enough to determine the kind of the parameter being pass at call time to determine whether an implicit parameter is a Type Class instance or Context.
 
-## [Implicit Conversion](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Implicit-Conversions)
+## [Implicit Conversion](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Implicit-Conversions) and [Implicit Class Extension](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Implicit-Class-Extension)
 ### Declaration
-For this case, I think it is easier to try to identify the application first. From that, we can see what the target (T) and source (S) types are, and look for a val/var/def/object.apply definition that provides a signature similar to S => T. [By definition](https://docs.scala-lang.org/tour/implicit-conversions.html), that will be an implicit conversion.
 
-One intuition I have from the projects reviewed is that the definition is **usually** an `implicit def`, and it **usually** has one parameter, **usually** with concrete types in both the parameter and the return value.
+A class extension declaration is easy to identify. [The official documentation states](https://docs.scala-lang.org/overviews/core/implicit-classes.html) that implicit classes were created for this purpose, and a class can only be extended via an `implicit class`. Therefore, if we find an implicit with the kind `implicit class` (or `implicit case class`), it is safe to assume that the intention is to use this pattern.
+
+For the Implicit conversions, we still haven't found a counterexample to the following heuristic: "Every `implicit def` that has exactly one non-implicit parameter is the definition of an implicit conversion". Most implicit defs are either typeclass instances or implicit conversions, and typeclass instances usually don't take parameters.
+
+There are some cases that blur the line between implicit conversion and class extension, such as [this one](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Implicit-Class-Extension#taken-from-scalascala)
 
 ### Application
 To identify an application, we have to look for a **synthetic** of the form `fqn.of.the.conversionFunction(*)` (note the star as the argument list). This indicates that the compiler has inserted a wrapper call around whatever value we need to implicitly convert. 
 
 It may be the case that several `ResolvedName`s have positions that fall into the range of the synthetic's position. This may be the case if, for example, what we are converting is a variable instead of a literal ([example](https://github.com/PRL-PRG/scalafix-rule-workshop/blob/0eb18426a648f7646c027fa9b7f39a5435a62a50/src/test/scala/heuristics/ImplicitClassExtensionTest.scala#L68))
 
-## [Implicit Class Extension](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Implicit-Class-Extension)
-
-### Declaration
-A class extension declaration is easy to identify. [The official documentation states](https://docs.scala-lang.org/overviews/core/implicit-classes.html) that implicit classes were created for this purpose, and a class can only be extended via an `implicit class`. Therefore, if we find an implicit with the kind `implicit class` (or `implicit case class`), it is safe to assume that the intention is to use this pattern.
-
-There are some cases that blur the line between implicit conversion and class extension, such as [this one](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Implicit-Class-Extension#taken-from-scalascala)
-
-### Application
 Similar to the Implicit Conversion, the application of a class extension is represented as a function call with a star as the argument list. However, the key difference is that the call will be to the constructor of the extender class. This means that the return type name will coincide with that of the function name.
 
 ## [Type classes](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Type-Classes)
@@ -86,4 +81,3 @@ Usually, a consumer for the context takes one or more implicit parameters, and t
 This is even more general, as virtually any function call that is passed an implicit parameter (represented in semanticdb as a synthetic with a position equal to that of the end of a function).
 
 However, we can get the name and kind of the parameter from here, which can give us a clue about how much functionality there is in the parameter.
-
