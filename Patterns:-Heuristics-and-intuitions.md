@@ -22,7 +22,7 @@ It may be the case that several `ResolvedName`s have positions that fall into th
 ### Declaration
 A class extension declaration is easy to identify. [The official documentation states](https://docs.scala-lang.org/overviews/core/implicit-classes.html) that implicit classes were created for this purpose, and a class can only be extended via an `implicit class`. Therefore, if we find an implicit with the kind `implicit class` (or `implicit case class`), it is safe to assume that the intention is to use this pattern.
 
-There are some cases that blur the line between implicit conversion and class extension, such as [this one]()
+There are some cases that blur the line between implicit conversion and class extension, such as [this one](https://github.com/PRL-PRG/scalafix-rule-workshop/wiki/Patterns:-Implicit-Class-Extension#taken-from-scalascala)
 
 ### Application
 Similar to the Implicit Conversion, the application of a class extension is represented as a function call with a star as the argument list. However, the key difference is that the call will be to the constructor of the extender class. This means that the return type name will coincide with that of the function name.
