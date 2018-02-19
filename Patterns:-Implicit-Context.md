@@ -4,7 +4,7 @@
 The one Heather was talking about, when a library needs a "config" or "context" object and it would otherwise need to be passed to every function call.
 
 Links:
-	- [Liao Yi post](http://www.lihaoyi.com/post/ImplicitDesignPatternsinScala.html#implicit-contexts)
+	- [Li Haoyi post](http://www.lihaoyi.com/post/ImplicitDesignPatternsinScala.html#implicit-contexts)
 
 	From the blog, we get the quote:
 
